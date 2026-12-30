@@ -1,6 +1,7 @@
 package com.project.jarvis.ui.home
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -41,7 +43,10 @@ import com.project.jarvis.ui.theme.DeepSpace
 import com.project.jarvis.ui.theme.MutedText
 
 @Composable
-fun HomeScreen(homeViewModel: HomeViewModel = viewModel()) {
+fun HomeScreen(
+    onSettingsClick: () -> Unit = {},
+    homeViewModel: HomeViewModel = viewModel()
+) {
     val uiState by homeViewModel.uiState.collectAsStateWithLifecycle()
 
     Surface(
@@ -55,7 +60,7 @@ fun HomeScreen(homeViewModel: HomeViewModel = viewModel()) {
                 .padding(horizontal = 20.dp, vertical = 18.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-            Header()
+            Header(onSettingsClick = onSettingsClick)
             AssistantCore(state = uiState.assistantState)
             ConversationCard(placeholder = uiState.conversationPlaceholder)
             StatusPanel(modules = uiState.modules)
@@ -64,7 +69,7 @@ fun HomeScreen(homeViewModel: HomeViewModel = viewModel()) {
 }
 
 @Composable
-private fun Header() {
+private fun Header(onSettingsClick: () -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -85,6 +90,11 @@ private fun Header() {
         }
         Text(
             text = "SETTINGS",
+            modifier = Modifier.clickable(
+                role = Role.Button,
+                onClickLabel = "Open settings",
+                onClick = onSettingsClick
+            ),
             style = MaterialTheme.typography.labelMedium,
             color = CyanGlow,
             fontWeight = FontWeight.Bold

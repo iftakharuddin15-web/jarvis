@@ -2,26 +2,32 @@
 
 **Updated:** 30 December 2026
 **Phase:** 1 — Android foundation
-**Status:** Source implemented locally; CI and Android device verification pending.
+**Status:** Phase 1 source and CI verification complete; Android device verification remains pending.
 
 ## Implemented
 
 The native Android project structure is present. The app contains `MainActivity`, `JarvisApp`, `HomeScreen`, `HomeViewModel`, `HomeUiState`, theme files, a Material 3 dashboard, a no-permission manifest, and a `HomeViewModelTest`.
 
-The dashboard displays the required truthful statuses. It has no AI, voice, network, database, authentication, cloud, background service, or device-control functionality.
+The dashboard displays truthful statuses. It has no AI, voice, network, database, authentication, cloud, background service, or device-control functionality.
 
-The repository includes Gradle Kotlin DSL, a version catalog, Gradle wrapper files, and a GitHub Actions workflow for unit tests, lint, debug assembly, and artifact upload.
+The repository includes Gradle Kotlin DSL, a version catalog, the official Gradle 8.9 wrapper, and a GitHub Actions workflow for unit tests, lint, debug assembly, and artifact upload.
 
 ## Verification state
 
-The current sandbox cannot run Android builds because Gradle, the Android SDK, Kotlin compiler, ADB, and an emulator are not installed. No local compile, unit test, lint, APK launch, or phone test is claimed.
+GitHub Actions run `52731562247` for commit `ab0befd` passed on 30 December 2026. The following steps passed: Android SDK setup, Gradle wrapper permission, `./gradlew testDebugUnitTest --stacktrace`, `./gradlew lintDebug --stacktrace`, `./gradlew assembleDebug --stacktrace`, and debug APK artifact upload.
 
-The GitHub Actions workflow has not run because the GitHub token cannot create the requested private repository. GitHub rejected the repository creation request with a missing `CreateRepository` permission. No remote repository currently exists.
+The successful run is available at:
+
+<https://github.com/iftakharuddin15-web/jarvis/actions/runs/52731562247>
+
+The current sandbox does not have Android SDK, ADB, or an emulator, so no local Android build, APK launch, emulator test, or phone test is claimed. Windows and macOS clients are not part of Phase 1 and were not built or tested.
+
+The repository is private. `BUILD_PROMPT.md` remains unchanged with SHA-256 `19ca0875cb9ac2d884b190d7e26deb14037e4416cd96335ed7f498af7ab24936`.
 
 ## Next step
 
-Reconnect GitHub with permission to create private repositories, or create the private `jarvis` repository and provide access. Push this commit, run the workflow, fix any CI errors, and report the actual workflow URL and logs. Configure a stable Actions signing secret before claiming repeat-install signing.
+Stop at Phase 1. A user-approved follow-up may install the debug artifact on an Android device or emulator for device verification. Configure repeat-install signing only with an explicitly handled repository secret; the current CI output is an unsigned/debug artifact and no signing secret has been configured.
 
 ## Later phases excluded
 
-Backend, cloud, database, authentication, AI, voice, wake-word detection, network access, permissions, and device actions remain out of scope until separately approved.
+Backend, cloud, database, authentication, AI, voice, wake-word detection, network access, permissions, desktop clients, and device actions remain out of scope until separately approved.
